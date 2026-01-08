@@ -1,0 +1,5 @@
+# Workspace data (user-specific)
+workspace/
+
+# macOS
+.DS_Store

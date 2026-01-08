@@ -1,0 +1,9 @@
+services:
+  lifeos:
+    build: .
+    container_name: lifeos
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    volumes:
+      - ./workspace:/workspace
