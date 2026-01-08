@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# 確保 PATH 在 .bashrc 中設置（進入容器時會載入）
+if ! grep -q "PNPM_HOME" /root/.bashrc 2>/dev/null; then
+    cat >> /root/.bashrc << 'EOF'
+export PNPM_HOME="/root/.local/share/pnpm"
+export PATH="$PNPM_HOME:/root/.local/bin:$PATH"
+EOF
+fi
+
 # 配置目錄
 mkdir -p /workspace/.claude /workspace/.happy-coder /workspace/.ssh /workspace/projects
 touch /workspace/.gitconfig
